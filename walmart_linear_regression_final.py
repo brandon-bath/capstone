@@ -9,8 +9,14 @@ file_name = "Walmart_prepared_week3.csv"
 df = pd.read_csv(file_name)
 df["Date"] = pd.to_datetime(df["Date"])
 
-## variables we know eight weeks ahead
-feature_columns = ["Store", "Year", "Month", "WeekOfYear", "Holiday_Flag"]
+## converting store numbers into categories so it doesn't affect model 
+df = pd.get_dummies(df, prefix=["Store"], columns=["Store"], drop_first=True)
+
+## creates list of predictors we know 8 weeks ahead
+feature_columns = ["Year", "Month", "WeekOfYear", "Holiday_Flag"]
+for column in df.columns:
+    if "Store_" in column:
+        feature_columns = feature_columns + [column]
 
 ## creating list of forecasting periods
 forecast_periods = [
