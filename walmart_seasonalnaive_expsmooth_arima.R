@@ -52,6 +52,14 @@ total_mse_arima <- 0
 weekly_mae_arima <- rep(0, length(forecast_periods))
 weekly_rmse_arima <- rep(0, length(forecast_periods))
 
+
+## stores actual and predicted weekly sales values 
+weekly_actual_sales <- rep(0, length(forecast_periods))
+weekly_predicted_seasonal <- rep(0, length(forecast_periods))
+weekly_predicted_smooth <- rep(0, length(forecast_periods))
+weekly_predicted_arima <- rep(0, length(forecast_periods))
+
+
 week_number <- 1
 
 ## loops through each period 
@@ -112,7 +120,7 @@ for (period in forecast_periods) {
   rmse_arima <- mse_arima^0.5
   
 
-  ## prints the weekly results for all three models
+## prints the weekly results for all three models
   print(paste("Week ending:", predict_date))
   print(paste("Training through:", cutoff_date))
   
@@ -125,25 +133,33 @@ for (period in forecast_periods) {
   print(paste("ARIMA MAE:", round(mae_arima, 2)))
   print(paste("ARIMA RMSE:", round(rmse_arima, 2)))
   
-  ## adds weekly errors to totals for all three models
+## adds weekly errors to totals for all three models
   
-  ## seasonal naive
+## seasonal naive
   total_mae_seasonal <- total_mae_seasonal + mae_seasonal
   total_mse_seasonal <- total_mse_seasonal + mse_seasonal
   weekly_mae_seasonal[week_number] <- mae_seasonal
   weekly_rmse_seasonal[week_number] <- rmse_seasonal
   
-  ## exponential smoothing
+## exponential smoothing
   total_mae_smooth <- total_mae_smooth + mae_smooth
   total_mse_smooth <- total_mse_smooth + mse_smooth
   weekly_mae_smooth[week_number] <- mae_smooth
   weekly_rmse_smooth[week_number] <- rmse_smooth
   
-  ## ARIMA
+## ARIMA
   total_mae_arima <- total_mae_arima + mae_arima
   total_mse_arima <- total_mse_arima + mse_arima
   weekly_mae_arima[week_number] <- mae_arima
   weekly_rmse_arima[week_number] <- rmse_arima
+  
+  
+## saves total actual and predicted sales values
+  weekly_actual_sales[week_number] <- sum(test$Weekly_Sales)
+  
+  weekly_predicted_seasonal[week_number] <- sum(seasonal_week$.mean)
+  weekly_predicted_smooth[week_number] <- sum(smooth_week$.mean)
+  weekly_predicted_arima[week_number] <- sum(arima_week$.mean)
   
   week_number <- week_number + 1
 }
@@ -193,7 +209,6 @@ print(ggplot(rmse_graph, aes(x = Test_Week, y = RMSE)) +
         labs(title = "Seasonal Naive RMSE: October-December 2011",
              x = "Test Weeks", y = "RMSE"))
 
-
 ## exponential smoothing visualizations
 mae_graph <- data.frame(Test_Week = 1:13, MAE = weekly_mae_smooth)
 print(ggplot(mae_graph, aes(x = Test_Week, y = MAE)) +
@@ -207,7 +222,6 @@ print(ggplot(rmse_graph, aes(x = Test_Week, y = RMSE)) +
         labs(title = "Exponential Smoothing RMSE: October-December 2011",
              x = "Test Weeks", y = "RMSE"))
 
-
 ## ARIMA visualizations
 mae_graph <- data.frame(Test_Week = 1:13, MAE = weekly_mae_arima)
 print(ggplot(mae_graph, aes(x = Test_Week, y = MAE)) +
@@ -220,3 +234,45 @@ print(ggplot(rmse_graph, aes(x = Test_Week, y = RMSE)) +
         geom_line() +
         labs(title = "ARIMA RMSE: October-December 2011",
              x = "Test Weeks", y = "RMSE"))
+
+## seasonal naive actual vs predicted sales
+sales_graph <- data.frame(
+  Test_Week = 1:13,
+  Actual_Sales = weekly_actual_sales,
+  Predicted_Sales = weekly_predicted_seasonal
+)
+
+print(ggplot(sales_graph, aes(x = Test_Week)) +
+        geom_line(aes(y = Actual_Sales, color = "Actual Sales")) +
+        geom_line(aes(y = Predicted_Sales, color = "Predicted Sales")) +
+        labs(title = "Seasonal Naive: Actual vs Predicted Weekly Sales",
+             x = "Test Weeks", y = "Total Weekly Sales",
+             color = "Sales"))
+
+## exponential smoothing actual vs predicted sales
+sales_graph <- data.frame(
+  Test_Week = 1:13,
+  Actual_Sales = weekly_actual_sales,
+  Predicted_Sales = weekly_predicted_smooth
+)
+
+print(ggplot(sales_graph, aes(x = Test_Week)) +
+        geom_line(aes(y = Actual_Sales, color = "Actual Sales")) +
+        geom_line(aes(y = Predicted_Sales, color = "Predicted Sales")) +
+        labs(title = "Exponential Smoothing: Actual vs Predicted Weekly Sales",
+             x = "Test Weeks", y = "Total Weekly Sales",
+             color = "Sales"))
+
+## ARIMA actual vs predicted sales
+sales_graph <- data.frame(
+  Test_Week = 1:13,
+  Actual_Sales = weekly_actual_sales,
+  Predicted_Sales = weekly_predicted_arima
+)
+
+print(ggplot(sales_graph, aes(x = Test_Week)) +
+        geom_line(aes(y = Actual_Sales, color = "Actual Sales")) +
+        geom_line(aes(y = Predicted_Sales, color = "Predicted Sales")) +
+        labs(title = "ARIMA: Actual vs Predicted Weekly Sales",
+             x = "Test Weeks", y = "Total Weekly Sales",
+             color = "Sales"))
