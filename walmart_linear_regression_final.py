@@ -40,6 +40,8 @@ total_mae = 0
 total_mse = 0
 weekly_mae = [0] * len(forecast_periods)
 weekly_rmse = [0] * len(forecast_periods)
+total_mape = 0
+weekly_mape = [0] * len(forecast_periods)
 week_number = 0
 
 ## creates loop to go through each forecast period 
@@ -56,33 +58,37 @@ for period in forecast_periods:
     X_val = test[feature_columns]
     y_val = test["Weekly_Sales"]
 
-## create and apply scaler to predictors
+    ## create and apply scaler to predictors
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
     X_val_scaled = scaler.transform(X_val)
-## create and train the linear regression model 
-## generate sales predictions 
+    ## create and train the linear regression model 
+    ## generate sales predictions 
     linear_model = LinearRegression()
     linear_model.fit(X_train_scaled, y_train)
     predicted_sales = linear_model.predict(X_val_scaled)
 
-## compares our predicted sales to actual sales
-## calculates MAE, MSE and RMSE 
+    ## compares our predicted sales to actual sales
+    ## calculates MAE, MSE RMSE and MAPE
     mae_linear = mean_absolute_error(y_val, predicted_sales)
     mse_linear = mean_squared_error(y_val, predicted_sales)
     rmse_linear = mse_linear ** 0.5
-
+    mape_linear = (abs((y_val - predicted_sales) / y_val) * 100).mean()
+    
     print(f"\nWeek ending: {predict_date}")
     print(f"Training through: {cutoff_date}")
     print(f"MAE: {mae_linear:,.2f}")
     print(f"RMSE: {rmse_linear:,.2f}")
+    print(f"MAPE: {mape_linear:,.2f}%")
 
-## add each week's errors to running total
-## stores weekly MAE and RMSE values for our graphs
+    ## add each week's errors to running total
+    ## stores weekly MAE and RMSE values for our graphs
     total_mae = total_mae + mae_linear
     total_mse = total_mse + mse_linear
     weekly_mae[week_number] = mae_linear
     weekly_rmse[week_number] = rmse_linear
+    total_mape = total_mape + mape_linear
+    weekly_mape[week_number] = mape_linear
     week_number = week_number + 1
 
 ## calculates average MAE and MSE across all test weeks
@@ -90,11 +96,13 @@ for period in forecast_periods:
 mae_linear = total_mae / len(forecast_periods)
 mse_linear = total_mse / len(forecast_periods)
 rmse_linear = mse_linear ** 0.5
+mape_linear = total_mape / len(forecast_periods)
 
 print("\n--- Linear Regression: October-December 2011 ---")
 print("Forecast horizon: 8 weeks")
 print(f"MAE:  {mae_linear:,.2f}")
 print(f"RMSE: {rmse_linear:,.2f}")
+print(f"MAPE: {mape_linear:,.2f}%")
 
 ## visualizations to show errors over time
 plt.figure()
@@ -110,5 +118,13 @@ plt.plot(weekly_rmse)
 plt.title("Linear Regression RMSE: October-December 2011")
 plt.xlabel("Test Week (1-13)")
 plt.ylabel("RMSE ($)")
+plt.tight_layout()
+plt.show()
+
+plt.figure()
+plt.plot(weekly_mape)
+plt.title("Linear Regression MAPE: October-December 2011")
+plt.xlabel("Test Week (1-13)")
+plt.ylabel("MAPE (%)")
 plt.tight_layout()
 plt.show()
