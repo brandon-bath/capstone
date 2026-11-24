@@ -1,0 +1,20 @@
+﻿Model,MAE,RMSE,MAPE,Github File
+Seasonal Naïve," $70,054.38 "," $96,953.17 ",6.65%,walmart_seasonalnaive_expsmooth_arima_v2.r
+Random Forest," $82,243.81 "," $123,583.69 ",6.87%,walmart_random_forest
+Linear Regression," $162,791.40 "," $293,117.92 ",12.68%,walmart_linear_regression_final
+ARIMA," $187,595.15 "," $335,506.91 ",13.18%,walmart_seasonalnaive_expsmooth_arima_v2.r
+Exponential Smoothing," $187,960.97 "," $331,319.86 ",13.30%,walmart_seasonalnaive_expsmooth_arima_v2.r
+,,,,
+Week Ending: 11/25/2011,MAE,RMSE,MAPE,
+Seasonal Naïve," $56,174.27 "," $81,188.74 ",4.39%,
+Random Forest," $153,943.11 "," $205,862.85 ",9.22%,
+Linear Regression," $405,292.51 "," $482,292.53 ",25.51%,
+ARIMA," $520,716.31 "," $619,583.30 ",31.63%,
+Exponential Smoothing," $529,631.44 "," $628,566.24 ",32.09%,
+,,,,
+Week Ending:  12/23/2011,MAE,RMSE,MAPE,
+Seasonal Naïve," $107,059.71 "," $145,095.08 ",6.58%,
+Random Forest," $151,845.83 "," $197,894.73 ",9.27%,
+Linear Regression," $662,264.90 "," $801,733.87 ",34.54%,
+Exponential Smoothing," $692,318.45 "," $833,896.53 ",35.86%,
+ARIMA," $706,576.26 "," $851,268.31 ",36.70%,
