@@ -11,23 +11,28 @@ GitHub files to use:
 
 Walmart.csv
 
-walmart\_wrangling\_eda
+walmart\_wrangling\_eda.py
 
-Walmart\_prepared\_week3
+Walmart\_prepared\_week3.csv
 
-walmart\_seasonalnaive\_expsmooth\_arima\_v2.r
+walmart\_seasonalnaive\_expsmooth\_arima\_v2.R
 
-walmart\_random\_forest
+walmart\_random\_forest.py
 
-walmart\_linear\_regression\_final
+walmart\_linear\_regression\_final.py
 
 
 
 Instructions:
 
-walmart\_wrangling\_eda reads Walmart.csv to create Walmart\_prepared\_week3.csv
-
-walmart\_seasonalnaive\_expsmooth\_arima\_v2.r, walmart\_random\_forest, and walmart\_linear\_regression\_final use Walmart\_prepared\_week3.csv
+walmart\_wrangling\_eda.py reads Walmart.csv to create Walmart\_prepared\_week3.csv
 
 
+
+The modeling files are below and use Walmart\_prepared\_week3.csv:
+walmart\_seasonalnaive\_expsmooth\_arima\_v2.R
+
+walmart\_random\_forest.py
+
+walmart\_linear\_regression\_final.py
 
