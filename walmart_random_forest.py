@@ -43,6 +43,10 @@ total_mape = 0
 weekly_mape = [0] * len(forecast_periods)
 week_number = 0
 
+## save actual and predicted sales for visuals 
+weekly_actual_sales = []
+weekly_predicted_sales = []
+
 ## creates loop to go through each forecast period
 ## creates training and test sets
 for period in forecast_periods:
@@ -67,6 +71,10 @@ for period in forecast_periods:
     random_forest_model.fit(X_train, y_train)
     predicted_sales = random_forest_model.predict(X_val)
 
+    ## add together actual and predicted sales 
+    weekly_actual_sales.append(y_val.sum())
+    weekly_predicted_sales.append(predicted_sales.sum())
+    
     ## compares our predicted sales to actual sales
     ## calculates MAE, MSE RMSE and MAPE
     mae_forest = mean_absolute_error(y_val, predicted_sales)
@@ -125,5 +133,18 @@ plt.plot(weekly_mape)
 plt.title("Random Forest MAPE: October-December 2011")
 plt.xlabel("Test Week (1-13)")
 plt.ylabel("MAPE (%)")
+plt.tight_layout()
+plt.show()
+
+## actual vs predicted total sales
+weekly_dates = [period[0] for period in forecast_periods]
+plt.figure()
+plt.plot(weekly_dates, weekly_actual_sales, label="Actual Sales")
+plt.plot(weekly_dates, weekly_predicted_sales, label="Predicted Sales")
+plt.title("Random Forest Actual vs Predicted Sales: October-December 2011")
+plt.xlabel("Week Ending")
+plt.ylabel("Total Weekly Sales ($)")
+plt.xticks(rotation=45)
+plt.legend()
 plt.tight_layout()
 plt.show()
