@@ -58,8 +58,8 @@ walmart\_linear\_regression\_final.py
 
 
 
-The dashboard file creates an interactive dashboard showing the different test results overall, and during holiday week:
+The Power BI file creates an interactive dashboard showing the different test results overall, and during holiday week:
 
 
-dashboard.py
+BS Solutions Interactive Capstone.pbix
 
